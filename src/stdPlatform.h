@@ -35,8 +35,8 @@ void* stdPlatform_LockHandle(void *ptr);
 void stdPlatform_UnlockHandle(void *ptr);
 void stdPlatform_GetDateTime(char *out, uint32_t outLen);
 #else
-// On POSIX, these are not needed — Linux_* functions handle everything
-#ifndef __cplusplus
+// On POSIX, these are not needed — Linux_* functions handle everything - TODO_SWITCH
+#if !defined(__cplusplus) && !defined(TARGET_SWITCH)
 static void (*stdPlatform_Assert)(const char* a1, const char *a2, int a3) = (void*)stdPlatform_Assert_ADDR;
 static void* (*stdPlatform_AllocHandle)(size_t) = (void*)stdPlatform_AllocHandle_ADDR;
 static void (*stdPlatform_FreeHandle)(void*) = (void*)stdPlatform_FreeHandle_ADDR;
@@ -46,7 +46,7 @@ static void (*stdPlatform_UnlockHandle)(uint32_t) = (void*)stdPlatform_UnlockHan
 #endif
 #endif
 
-#ifndef PLATFORM_POSIX
+#if !defined(PLATFORM_POSIX) && !defined(TARGET_SWITCH)
 static int (*stdPrintf)(int (*a1)(const char *, ...), const char *a2, int line, const char *fmt, ...) = (void*)0x426D80;
 static int (*stdPlatform_Printf)(const char *fmt, ...) = (void*)stdPlatform_Printf_ADDR;
 static int (__cdecl *stdPlatform_GetTimeMsec)(void) = (void*)stdPlatform_GetTimeMsec_ADDR;
