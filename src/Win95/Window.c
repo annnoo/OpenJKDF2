@@ -1783,6 +1783,7 @@ int Window_MessageLoop()
     jkGuiRend_UpdateController();
 
     jkMain_GuiAdvance();
+            jkGuiRend_UpdateController();
     Window_msg_main_handler(g_hWnd, WM_PAINT, 0, 0);
     
     //Window_SdlUpdate();

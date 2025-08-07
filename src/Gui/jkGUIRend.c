@@ -2888,7 +2888,7 @@ void jkGuiRend_UpdateController()
 
     if (stdControl_ReadKey(KEY_JOY1_B2, &val) && val) {
         jkGuiRend_WindowHandler(0, WM_KEYFIRST, VK_ESCAPE, 0, 0);
-        stdPlatform_Printf("b\n");
+        printf("b\n");
     }
     if (stdControl_ReadKey(KEY_JOY1_B3, &val) && val) {
         //jkGuiRend_WindowHandler(0, WM_KEYFIRST, VK_TAB, 0, 0);
@@ -2913,6 +2913,15 @@ void jkGuiRend_UpdateController()
         keyboardShowedLastUpdate = 1;
         currentKeyboardFocusedElement = jkGuiRend_activeMenu->focusedElement;
     }
+    // Start Over to Escape sending
+    #ifdef TARGET_SWITCH
+    if(stdControl_ReadKey(KEY_JOY1_B10, &val) && val) {
+                jkGuiRend_WindowHandler(0, WM_KEYFIRST, VK_ESCAPE, 0, 0);
+
+        stdPlatform_Printf("PLUS PRESSED \n");
+    }
+    #endif
+
     else if (keyboardShowedLastUpdate) {
         stdControl_HideSystemKeyboard();
         keyboardShowedLastUpdate = 0;
