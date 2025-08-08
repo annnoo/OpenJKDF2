@@ -122,3 +122,10 @@ build_openjkdf2_venv/*
 .beads/
 graphify-out/
 AGENTS.md
+build_switch/*
+build/*
+build_linux64/*
+build_switch_simple/*
+gamefiles/*
+.vscode
+.idea
