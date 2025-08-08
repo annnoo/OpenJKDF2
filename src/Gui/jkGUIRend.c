@@ -2803,7 +2803,8 @@ void jkGuiRend_UpdateController()
     static jkGuiElement* currentKeyboardFocusedElement = NULL;
     static int prev_stdControl_bControlsActive = 0;
     prev_stdControl_bControlsActive = stdControl_bControlsActive;
-    stdControl_bControlsActive = 1; // HACK
+    stdControl_bControlsActive = 1; // HACK 
+    // Yes thats a hack that breaks my game - built in another hack to circumvent that hack
     stdControl_ReadControls();
 
     static flex_t lastJoyXRight = 0.0;
