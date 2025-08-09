@@ -17,7 +17,7 @@
 #include "Devices/sithConsole.h"
 #include "Platform/wuRegistry.h"
 #include "Main/jkQuakeConsole.h"
-
+#include "Gui/jkGUIRend.h"
 #include "jk.h"
 
 #ifdef ARCH_WASM
@@ -1294,7 +1294,6 @@ EM_JS(int, canvas_get_height, (), {
 
 void Window_RecreateSDL2Window()
 {
-    appletMainLoop();
 #if 0
     SDL_Event event;
     SDL_Window *window;
@@ -1345,7 +1344,7 @@ void Window_RecreateSDL2Window()
 
     //consoleUpdate(NULL);
 
-    stdPlatform_Printf("Recreating SDL2 Window!\n");
+    stdPlatform_Printf("Recreating SDL2 WinRecreating SDLdow!\n");
     Window_needsRecreate = 0;
 
     if (displayWindow) {
@@ -1387,11 +1386,12 @@ void Window_RecreateSDL2Window()
 #endif
 #ifdef TARGET_SWITCH
     flags=0;
-#endif
-
     stdPlatform_Printf("test");
     stdPlatform_Printf("creating window");
     consoleUpdate(NULL);
+#endif
+
+
 #ifdef ARCH_WASM
     displayWindow = SDL_CreateWindow(Window_isHiDpi ? "OpenJKDF2 HiDPI" : "OpenJKDF2", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, canvas_get_width(), canvas_get_height(), flags);
 #elif defined(TARGET_ANDROID)
@@ -1419,19 +1419,15 @@ void Window_RecreateSDL2Window()
         stdPlatform_Printf("SDL_CreateWindow failed: %s\n", SDL_GetError());
     }
 
-
-    if (!displayWindow) {
-        stdPlatform_Printf("created window failed");
-        stdPlatform_Printf("SDL ERROR: %s", SDL_GetError());
-        consoleUpdate(NULL);
-    }
     stdPlatform_Printf("We have a window ladies %s", displayWindow);
 
 
 
 #else
+
     displayWindow = SDL_CreateWindow(Window_isHiDpi ? "OpenJKDF2 HiDPI" : "OpenJKDF2", Window_xPos, Window_yPos, Window_screenXSize, Window_screenYSize, flags);
 #endif
+
     if (!displayWindow) {
         char errtmp[256];
         stdPlatform_Printf(errtmp, 256, "!! Failed to create SDL2 window !!\n%s", SDL_GetError());
@@ -1443,7 +1439,6 @@ void Window_RecreateSDL2Window()
 #if defined(MACOS) && defined(__aarch64__)
     //SDL_FixWindowMacOS(displayWindow);
 #endif
-#if !defined(TARGET_SWITCH)
     if (Window_isFullscreen) {
         SDL_SetWindowFullscreen(displayWindow, SDL_WINDOW_FULLSCREEN_DESKTOP);
     }
@@ -1461,6 +1456,7 @@ void Window_RecreateSDL2Window()
     if (glWindowContext == NULL)
     {
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
+        SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
         SDL_GL_SetAttribute(SDL_GL_SHARE_WITH_CURRENT_CONTEXT, 1);
         glWindowContext = SDL_GL_CreateContext(displayWindow);
@@ -1486,7 +1482,6 @@ void Window_RecreateSDL2Window()
     {
         char errtmp[256];
         stdPlatform_Printf("SDL ERROR: %s", SDL_GetError());
-        consoleUpdate(NULL);
         stdPlatform_Printf(errtmp, 256, "!! Failed to initialize SDL OpenGL context !!\n%s", SDL_GetError());
        // SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error", errtmp, NULL);
         exit(-1);
@@ -1522,6 +1517,8 @@ int Window_Main_Linux(int argc, char** argv)
     char cmdLine[1024];
     int result;
     int done = 0, x = 0, w = 1920, h = 1080;
+
+    stdPlatform_Printf("Window Main Linux called: %d x %d\n", Window_screenXSize, Window_screenYSize);
     // Init SDL
     SDL_SetHint(SDL_HINT_NO_SIGNAL_HANDLERS, "1");
     SDL_SetHint(SDL_HINT_APP_NAME, "OpenJKDF2");
